@@ -1,0 +1,36 @@
+{
+  "name": "mini-utools",
+  "version": "0.1.0",
+  "description": "个人自用的极简 uTools：Alt+Space 唤起，计算器 + AI 问答",
+  "author": "juguoyang",
+  "license": "MIT",
+  "private": true,
+  "main": "src/main/index.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --mac --x64"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.1",
+    "dompurify": "^3.4.12",
+    "electron-store": "^8.2.0",
+    "marked": "^18.0.6",
+    "openai": "^4.104.0"
+  },
+  "devDependencies": {
+    "electron": "^37.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.juguoyang.miniutools",
+    "productName": "MiniUTools",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.productivity"
+    }
+  }
+}

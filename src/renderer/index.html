@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';"
+    />
+    <title>MiniUTools</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="panel">
+      <div id="search-bar">
+        <span id="search-icon">🔍</span>
+        <input
+          id="search"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="算式 / ? 问AI / fy 翻译 / 切换 换站 / sz 设置"
+        />
+      </div>
+      <div id="results"></div>
+      <div id="view" class="hidden"></div>
+    </div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

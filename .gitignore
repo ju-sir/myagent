@@ -1,0 +1,11 @@
+node_modules/
+dist/
+release/
+*.log
+.DS_Store
+
+# 本地工具配置（含测试命令记录，可能有密钥）——绝不提交
+.claude/
+
+# 参考用的第三方开源项目（rubick），非本项目代码
+rubick-master/
