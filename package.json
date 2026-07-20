@@ -24,13 +24,18 @@
   "build": {
     "appId": "com.juguoyang.miniutools",
     "productName": "MiniUTools",
+    "asar": true,
     "files": [
       "src/**/*",
       "package.json"
     ],
     "mac": {
-      "target": "dmg",
-      "category": "public.app-category.productivity"
+      "target": [
+        "dir",
+        "dmg"
+      ],
+      "category": "public.app-category.productivity",
+      "identity": null
     }
   }
 }
