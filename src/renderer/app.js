@@ -4,6 +4,7 @@
  */
 import { matchAll } from '../plugins/registry.js';
 import { mountSettings } from './settings.js';
+import { mountTranslate } from './translate-view.js';
 
 const searchEl = document.getElementById('search');
 const resultsEl = document.getElementById('results');
@@ -75,6 +76,19 @@ async function onQueryChange() {
     }));
   } else {
     results = matchAll(q);
+    // 智能分流：无插件命中且有实际文本时，默认走翻译
+    if (results.length === 0 && t.length > 0) {
+      results = [
+        {
+          title: '翻译：' + t,
+          subtitle: '回车翻译（有道·中英互译）',
+          icon: '🌐',
+          isView: true,
+          onEnter: (context) =>
+            context.openView((container) => mountTranslate(container, t, context)),
+        },
+      ];
+    }
   }
   activeIndex = 0;
   render();
